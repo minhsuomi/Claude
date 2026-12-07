@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyễn Minh</title>
+<meta name="description" content="Nguyễn Minh: AI trong giáo dục, chuyển đổi số, khung năng lực số, tư vấn chiến lược và coaching.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+/* VOICE  occasion: a personal brand site, confident and calm, for school leaders and SME owners
+   IDEA   a competency framework wheel, the kind printed in education standards, here mapping Minh's own fields
+   PICTURE large interactive wheel of six expertise areas around "Giáo dục × Công nghệ", linked to the cards below
+   COLOUR white and black, one field of mint #b8f5d0; night is black with mint as ink
+   TYPE   Space Grotesk 700 for display, Inter for text, both with Vietnamese glyphs
+   LAYOUT laptop: mint field with the wheel on the left, name and pitch on white at right; phone: name, wheel, pitch */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d0c);--ink:light-dark(#0b0d0c,#eef5f0);--mute:light-dark(#4a524d,#a7b3ab);--mint:light-dark(#b8f5d0,#123323);--mintInk:light-dark(#0b0d0c,#b8f5d0);--line:light-dark(#dde3df,#26302a);--card:light-dark(#f5faf7,#121714);--deep:light-dark(#0b0d0c,#000000);--deepInk:#eef5f0;--acc:light-dark(#0f7a4a,#7ee8ac)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,84px)}
+h2{font-size:clamp(32px,4.2vw,48px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 14px;max-width:66ch}
+a{color:inherit}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+html[data-lang=vi] .en,html[data-lang=en] .vi{display:none!important}
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap;padding-inline:max(5vw,16px)}
+.brand{font:700 19px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--acc)}
+.links{display:flex;gap:18px;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:15px;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.tog{display:flex;border:1px solid var(--ink);border-radius:99px;overflow:hidden}
+.tog button{font:600 14px Inter,sans-serif;background:none;color:var(--ink);border:0;padding:0 14px;min-height:36px;cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"pic txt"}
+.pic{grid-area:pic;background:var(--mint);position:relative;min-height:560px}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.txt{grid-area:txt;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:clamp(32px,5vw,80px) max(5vw,16px)}
+.role{font-size:19px;font-weight:500;color:var(--mute)}
+.lead{font-size:18px;max-width:34em}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.hint{font-size:14px;color:var(--mute)}
+svg text{font-family:Inter,sans-serif;paint-order:stroke}
+.seg{cursor:pointer;transition:opacity .2s}
+.seg path{transition:fill .2s}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.about h2{margin-bottom:22px}
+.facts{display:grid;border-top:2px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--mute);font-size:15px}
+.facts dd{margin:0;font-weight:500}
+.note{font-size:13.5px;color:var(--mute);border-left:3px solid var(--acc);padding:4px 0 4px 12px;margin-top:18px;max-width:60ch}
+/* expertise */
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.sec-h p{color:var(--mute);margin:0;max-width:44ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.ex{background:var(--bg);padding:28px 26px;display:grid;gap:12px;align-content:start;transition:background .2s}
+.ex.on{background:var(--mint)}
+.ex .k{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 16px "Space Grotesk",sans-serif;background:var(--ink);color:var(--bg)}
+.ex p{margin:0;color:var(--mute)}
+.ex.on p{color:var(--mintInk)}
+/* projects */
+.proj{background:var(--card)}
+.plist{display:grid;gap:0;border-top:2px solid var(--ink)}
+.pr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr) minmax(0,.8fr);gap:clamp(16px,3vw,40px);padding:30px 0;border-bottom:1px solid var(--line)}
+.pr .yr{font-size:14px;color:var(--mute);margin-top:6px}
+.pr p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+.tags span{font-size:13.5px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+/* journey */
+.tl{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:9em minmax(0,1fr) minmax(0,1.3fr);gap:clamp(12px,3vw,36px);padding:20px 0;border-bottom:1px solid var(--line)}
+.tl .y{font:700 17px "Space Grotesk",sans-serif;white-space:nowrap}
+.tl li.now .y{color:var(--acc)}
+.tl .o{color:var(--mute);font-size:15px}
+.tl p{margin:0;color:var(--mute)}
+@media(max-width:760px){.tl li{grid-template-columns:7em minmax(0,1fr)}.tl li p{grid-column:2}}
+@media(max-width:480px){.tl li{grid-template-columns:minmax(0,1fr);gap:4px}.tl li p{grid-column:auto}}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sv{border:1.5px solid var(--ink);border-radius:18px;padding:28px;display:grid;gap:12px;align-content:start}
+.sv ul{margin:0;padding-left:20px;color:var(--mute)}
+.sv li{margin:4px 0}
+.for{font-size:14.5px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.for b{font-weight:600}
+/* contact */
+.contact{background:var(--deep);color:var(--deepInk)}
+.ct{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact p{color:#b9c7be}
+.contact .btn{border-color:#b8f5d0;color:#0b0d0c;background:#b8f5d0}
+.contact .btn.out{background:none;color:#eef5f0;border-color:#eef5f0}
+.contact .note{color:#b9c7be;border-color:#b8f5d0}
+.cbox{display:grid;gap:14px;justify-items:start}
+footer{background:var(--deep);color:#8fa196;font-size:14px;border-top:1px solid #26302a}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px max(5vw,16px)}
+@media(prefers-reduced-motion:no-preference){#orbit{animation:spin 90s linear infinite;transform-origin:center;transform-box:fill-box}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pr{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.pr .tags{grid-column:2}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "pic" "txt"}.pic{min-height:min(96vw,460px)}.txt{padding-top:24px}.hero .tt{grid-area:top;padding:32px max(5vw,16px) 22px}.txt .tt{display:none}.about,.ct{grid-template-columns:minmax(0,1fr)}.links{display:none}}
+@media(min-width:761px){.hero>.tt{display:none}}
+@media(max-width:600px){.grid,.svc{grid-template-columns:minmax(0,1fr)}.pr{grid-template-columns:minmax(0,1fr);gap:10px}.pr .tags{grid-column:auto}.facts div{grid-template-columns:minmax(0,1fr);gap:2px}.lead{font-size:17px}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="#top"><span class="dot"></span>Nguyễn Minh</a>
+  <div class="links">
+    <a href="#about"><span class="vi">Giới thiệu</span><span class="en">About</span></a>
+    <a href="#expertise"><span class="vi">Chuyên môn</span><span class="en">Expertise</span></a>
+    <a href="#projects"><span class="vi">Dự án</span><span class="en">Projects</span></a>
+    <a href="#journey"><span class="vi">Hành trình</span><span class="en">Career</span></a>
+    <a href="#services"><span class="vi">Dịch vụ</span><span class="en">Services</span></a>
+    <a href="#contact"><span class="vi">Liên hệ</span><span class="en">Contact</span></a>
+  </div>
+  <div class="tog" role="group" aria-label="Ngôn ngữ / Language">
+    <button id="bVi" type="button" aria-pressed="true">VI</button>
+    <button id="bEn" type="button" aria-pressed="false">EN</button>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="tt">
+    <h1>Nguyễn Minh</h1>
+  </div>
+  <div class="pic" aria-label="Bản đồ chuyên môn"><svg id="wheel" role="img"></svg></div>
+  <div class="txt">
+    <div class="tt"><h1>Nguyễn Minh</h1></div>
+    <div class="role"><span class="vi">Quản lý điều phối dự án, EMG Education</span><span class="en">Project Coordination Manager, EMG Education</span></div>
+    <p class="lead"><span class="vi">Tôi giúp trường học, tổ chức giáo dục và doanh nghiệp vừa và nhỏ đưa AI và chuyển đổi số vào công việc thật: từ khung năng lực số và đánh giá chương trình, đến chiến lược, marketing và phát triển con người.</span><span class="en">I help schools, education organisations and small businesses put AI and digital transformation to real work: from digital competency frameworks and programme evaluation to strategy, marketing and people development.</span></p>
+    <div class="btns">
+      <a class="btn pri" href="https://www.linkedin.com/in/minhnguyen85/" target="_blank" rel="noopener"><span class="vi">Kết nối qua LinkedIn</span><span class="en">Connect on LinkedIn</span></a>
+      <a class="btn" href="#services"><span class="vi">Xem dịch vụ</span><span class="en">See services</span></a>
+    </div>
+    <div class="hint"><span class="vi">Chạm vào từng mảng trên vòng tròn để xem chi tiết chuyên môn.</span><span class="en">Tap a segment of the wheel to see that area of expertise.</span></div>
+  </div>
+</header>
+
+<section class="band" id="about"><div class="wrap about">
+  <div>
+    <h2><span class="vi">Người kết nối giáo dục và công nghệ</span><span class="en">Connecting education and technology</span></h2>
+    <p class="vi">Tôi là Nguyễn Minh, hiện là quản lý điều phối dự án tại EMG Education. Công việc hằng ngày của tôi là đưa những ý tưởng về AI và chuyển đổi số thành chương trình, học liệu và quy trình chạy được trong trường học.</p>
+    <p class="en">I'm Nguyen Minh, Project Coordination Manager at EMG Education. My day-to-day work is turning ideas about AI and digital transformation into programmes, learning materials and processes that actually run in schools.</p>
+    <p class="vi">Tôi bắt đầu từ nghề lập trình viên .NET, rồi học kinh tế tại Phần Lan và làm quản lý dịch vụ ở sân bay Helsinki-Vantaa. Về nước, tôi làm trợ lý giám đốc khu vực tại UN-Habitat Việt Nam, đồng sáng lập hai trường mầm non theo chương trình Phần Lan, và phát triển chương trình đào tạo CNTT cùng các trường đại học. Năm 2023 tôi hoàn thành thạc sĩ Phân tích kinh doanh và Chuyển đổi số tại Viện Công nghệ Châu Á (AIT).</p>
+    <p class="en">I started out as a .NET developer, then studied business in Finland and managed services at Helsinki-Vantaa airport. Back in Vietnam I assisted the country director of UN-Habitat, co-founded two Finnish-curriculum preschools, and built an IT training programme with universities. In 2023 I completed a master's in Business Analytics and Digital Transformation at the Asian Institute of Technology (AIT).</p>
+    <p class="vi">Hơn 10 năm làm việc trong và ngoài nước cho tôi một góc nhìn kết hợp: hiểu công nghệ, hiểu kinh doanh và hiểu giáo dục. Đó là nền tảng để tôi tư vấn chuyển đổi số, chiến lược và đồng hành cùng người trẻ trong định hướng nghề nghiệp.</p>
+    <p class="en">More than ten years of work in Vietnam and abroad gave me a combined view of technology, business and education. That is what I bring to digital transformation, strategy and career coaching.</p>
+  </div>
+  <dl class="facts">
+    <div><dt><span class="vi">Hiện tại</span><span class="en">Now</span></dt><dd><span class="vi">Quản lý điều phối dự án, EMG Education</span><span class="en">Project Coordination Manager, EMG Education</span></dd></div>
+    <div><dt><span class="vi">Lĩnh vực</span><span class="en">Fields</span></dt><dd><span class="vi">AI trong giáo dục, chuyển đổi số</span><span class="en">AI in education, digital transformation</span></dd></div>
+    <div><dt><span class="vi">Đồng hành cùng</span><span class="en">Works with</span></dt><dd><span class="vi">Trường K12, tổ chức giáo dục, doanh nghiệp vừa và nhỏ, cá nhân</span><span class="en">K12 schools, education organisations, SMEs, individuals</span></dd></div>
+    <div><dt><span class="vi">Kinh nghiệm</span><span class="en">Experience</span></dt><dd><span class="vi">Hơn 10 năm, tại Việt Nam và Phần Lan</span><span class="en">10+ years, in Vietnam and Finland</span></dd></div>
+    <div><dt><span class="vi">Học vấn</span><span class="en">Education</span></dt><dd><span class="vi">Thạc sĩ Phân tích kinh doanh và Chuyển đổi số, AIT Thái Lan (2023). Cử nhân Kinh doanh quốc tế, ĐH Savonia, Phần Lan (2014)</span><span class="en">MSc Business Analytics and Digital Transformation, AIT Thailand (2023). BBA International Business, Savonia University, Finland (2014)</span></dd></div>
+    <div><dt><span class="vi">Ghi nhận</span><span class="en">Recognition</span></dt><dd><span class="vi">Sinh viên xuất sắc, thạc sĩ BADT, AIT (2023)</span><span class="en">Outstanding Student, BADT master's, AIT (2023)</span></dd></div>
+    <div><dt><span class="vi">Chứng chỉ</span><span class="en">Certificates</span></dt><dd><span class="vi">Business Analytics, Coursera (2023). Khóa đào tạo doanh nhân tại Phần Lan (2017)</span><span class="en">Business Analytics, Coursera (2023). Entrepreneurship training, Finland (2017)</span></dd></div>
+    <div><dt><span class="vi">Ngôn ngữ</span><span class="en">Languages</span></dt><dd><span class="vi">Tiếng Việt, tiếng Anh</span><span class="en">Vietnamese, English</span></dd></div>
+    <div><dt><span class="vi">Khu vực</span><span class="en">Based in</span></dt><dd><span class="vi">Việt Nam, làm việc trực tiếp và trực tuyến</span><span class="en">Vietnam, in person and online</span></dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="expertise" style="padding-top:0"><div class="wrap">
+  <div class="sec-h">
+    <h2><span class="vi">Sáu mảng chuyên môn</span><span class="en">Six areas of expertise</span></h2>
+    <p><span class="vi">Mỗi mảng bổ trợ cho nhau: hiểu giáo dục để làm công nghệ đúng, hiểu vận hành để chuyển đổi số bền vững.</span><span class="en">Each area feeds the others: knowing education makes the technology right, knowing operations makes transformation last.</span></p>
+  </div>
+  <div class="grid" id="exGrid"></div>
+</div></section>
+
+<section class="band proj" id="projects"><div class="wrap">
+  <div class="sec-h">
+    <h2><span class="vi">Dự án tiêu biểu</span><span class="en">Featured projects</span></h2>
+    <p><span class="vi">Những dự án tôi trực tiếp xây dựng, từ trường học đến chương trình đào tạo.</span><span class="en">Projects I built hands-on, from schools to training programmes.</span></p>
+  </div>
+  <div class="plist" id="pList"></div>
+</div></section>
+
+<section class="band" id="journey"><div class="wrap">
+  <div class="sec-h">
+    <h2><span class="vi">Hành trình nghề nghiệp</span><span class="en">Career path</span></h2>
+    <p><span class="vi">Từ lập trình, quản lý dịch vụ ở Phần Lan, tổ chức quốc tế đến giáo dục và chuyển đổi số.</span><span class="en">From code and service management in Finland to an international organisation, education and digital transformation.</span></p>
+  </div>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <div class="sec-h">
+    <h2><span class="vi">Tôi có thể giúp gì</span><span class="en">How I can help</span></h2>
+    <p><span class="vi">Có thể làm theo gói tư vấn ngắn, theo dự án, hoặc đồng hành dài hạn.</span><span class="en">Available as a short advisory engagement, a project, or a longer partnership.</span></p>
+  </div>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap ct">
+  <div>
+    <h2><span class="vi">Cùng trao đổi về bài toán của bạn</span><span class="en">Let's talk about your challenge</span></h2>
+    <p style="margin-top:18px"><span class="vi">Dù bạn đang xây chương trình AI cho trường, chuẩn bị chuyển đổi số hay cần một góc nhìn chiến lược, một cuộc trò chuyện 30 phút thường đủ để biết bước đi đầu tiên.</span><span class="en">Whether you're building an AI programme for a school, preparing a digital transformation or need a strategic second opinion, a 30-minute conversation is usually enough to find the first step.</span></p>
+  </div>
+  <div class="cbox">
+    <a class="btn" href="https://www.linkedin.com/in/minhnguyen85/" target="_blank" rel="noopener"><span class="vi">Nhắn tin trên LinkedIn</span><span class="en">Message me on LinkedIn</span></a>
+    <span style="font-size:15px">linkedin.com/in/minhnguyen85</span>
+    <a class="btn out" href="mailto:minh.suomi@gmail.com"><span class="vi">Gửi email</span><span class="en">Send an email</span></a>
+    <span style="font-size:15px">minh.suomi@gmail.com</span>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 Nguyễn Minh</span>
+  <span><span class="vi">AI trong giáo dục · Chuyển đổi số</span><span class="en">AI in education · Digital transformation</span></span>
+</div></footer>
+
+<script>
+{
+const EX=[
+ {vi:"AI trong giáo dục",en:"AI in education",sv:"AI giáo dục",se:"AI in edu",
+  dv:"Thiết kế cách đưa AI vào dạy và học một cách an toàn, phù hợp lứa tuổi: từ học liệu, hoạt động lớp học đến năng lực của giáo viên.",
+  de:"Designing safe, age-appropriate ways to bring AI into teaching and learning: materials, classroom activities and teacher capability."},
+ {vi:"Khung năng lực số",en:"Digital competency frameworks",sv:"Năng lực số",se:"Digital skills",
+  dv:"Xây dựng và chuẩn hóa khung năng lực số, yêu cầu cần đạt theo cấp lớp, đối chiếu với chương trình chính thức.",
+  de:"Building and standardising digital competency frameworks and grade-level outcomes, aligned with the national curriculum."},
+ {vi:"Đánh giá chương trình K12",en:"K12 programme evaluation",sv:"Đánh giá",se:"Evaluation",
+  dv:"Đánh giá chương trình, sách và học liệu Tin học và AI cấp phổ thông theo tiêu chí rõ ràng, có khuyến nghị cải tiến cụ thể.",
+  de:"Evaluating school IT and AI programmes, textbooks and materials against clear criteria, with concrete recommendations."},
+ {vi:"Chuyển đổi số",en:"Digital transformation",sv:"Chuyển đổi số",se:"Digital transf.",
+  dv:"Chuyển đổi số nội bộ và tư vấn cho tổ chức: quy trình, công cụ, dữ liệu và cách đội ngũ làm việc cùng AI.",
+  de:"Internal digital transformation and advisory: processes, tools, data and how teams work alongside AI."},
+ {vi:"Chiến lược và marketing",en:"Strategy and marketing",sv:"Chiến lược",se:"Strategy",
+  dv:"Chiến lược kinh doanh cho doanh nghiệp vừa và nhỏ, tư vấn marketing số với mục tiêu và chỉ số đo được.",
+  de:"Business strategy for small and mid-sized companies, and digital marketing advice with measurable goals."},
+ {vi:"Coaching và hướng nghiệp",en:"Coaching and careers",sv:"Coaching",se:"Coaching",
+  dv:"Coaching cá nhân và hướng nghiệp, giúp người trẻ và người đi làm chọn hướng đi trong thời đại AI.",
+  de:"One-to-one coaching and career guidance, helping students and professionals choose their path in the age of AI."}
+];
+const PR=[
+ {tv:"Khung năng lực số và đánh giá chương trình Tin học, AI K12",te:"Digital competency frameworks and K12 IT and AI programme evaluation",
+  yv:"EMG Education · hiện tại",ye:"EMG Education · current",
+  dv:"Điều phối các dự án xây dựng khung năng lực số, đánh giá chương trình và học liệu Tin học, AI cho trường phổ thông, cùng chuyển đổi số nội bộ.",
+  de:"Coordinating projects on digital competency frameworks, evaluation of school IT and AI programmes and materials, and internal digital transformation.",
+  t:["Khung năng lực|Frameworks","Đánh giá|Evaluation","K12"]},
+ {tv:"Finland International Preschool",te:"Finland International Preschool",
+  yv:"Đồng sáng lập · 2022–2023",ye:"Co-founder · 2022–2023",
+  dv:"Cùng xây dựng và vận hành hai trường mầm non theo chương trình Phần Lan tại Tây Hồ và Minh Khai, Hà Nội: kết nối cơ quan quản lý, đơn vị thiết kế, thi công và nhà cung cấp, lên kế hoạch tiếp thị và góp ý kế hoạch kinh doanh.",
+  de:"Helped build and run two Finnish-curriculum preschools in Tay Ho and Minh Khai, Hanoi: working with authorities, designers, builders and suppliers, planning marketing and shaping the business plan.",
+  t:["Giáo dục mầm non|Early years","Khởi nghiệp|Start-up","Marketing"]},
+ {tv:"Chương trình đào tạo CNTT liên kết đại học",te:"University IT training programme",
+  yv:"Giám đốc chương trình, SDVN · 2023",ye:"Programme Director, SDVN · 2023",
+  dv:"Phát triển chương trình đào tạo CNTT cùng các trường đại học trong và ngoài nước: nghiên cứu thị trường và nhu cầu đào tạo, xây dựng quy trình và chính sách, tuyển chọn giảng viên, tổ chức hội thảo quảng bá.",
+  de:"Built an IT training programme with Vietnamese and international universities: market and training-needs research, processes and policies, trainer recruitment, and promotional events.",
+  t:["Thiết kế chương trình|Programme design","Đối tác|Partnerships","CNTT|IT"]},
+ {tv:"Xây dựng thương hiệu cho trung tâm đổi mới sáng tạo số",te:"Branding a digital innovation centre",
+  yv:"Luận văn thạc sĩ, AIT · 2023",ye:"Master's thesis, AIT · 2023",
+  dv:"Nghiên cứu chiến lược thương hiệu cho một trung tâm đổi mới sáng tạo số, trong chương trình thạc sĩ Phân tích kinh doanh và Chuyển đổi số (CGPA 3,75/4).",
+  de:"Research on brand strategy for a digital innovation centre, within the MSc in Business Analytics and Digital Transformation (CGPA 3.75/4).",
+  t:["Thương hiệu|Branding","Chuyển đổi số|DX","Nghiên cứu|Research"]}
+];
+const TL=[
+ {y:"Hiện tại|Now",rv:"Quản lý điều phối dự án",re:"Project Coordination Manager",o:"EMG Education",dv:"AI trong giáo dục, khung năng lực số, đánh giá chương trình K12, chuyển đổi số nội bộ.",de:"AI in education, digital competency frameworks, K12 programme evaluation, internal DX.",now:1},
+ {y:"2023",rv:"Giám đốc chương trình",re:"Programme Director",o:"Công ty Giải pháp Không gian Việt (SDVN)",dv:"Chương trình đào tạo CNTT liên kết với các trường đại học.",de:"IT training programme with partner universities."},
+ {y:"2022–2023",rv:"Đồng sáng lập, vận hành dự án",re:"Co-founder, project operations",o:"Finland International Preschool",dv:"Hai trường mầm non theo chương trình Phần Lan tại Hà Nội.",de:"Two Finnish-curriculum preschools in Hanoi."},
+ {y:"2022–2023",rv:"Thạc sĩ Phân tích kinh doanh và Chuyển đổi số",re:"MSc Business Analytics and Digital Transformation",o:"Asian Institute of Technology, Thái Lan|Asian Institute of Technology, Thailand",dv:"Phân tích dữ liệu, công nghệ 4.0, quản lý thay đổi, lãnh đạo, Agile. Sinh viên xuất sắc 2023.",de:"Data analytics, Industry 4.0, change management, leadership, Agile. Outstanding Student 2023."},
+ {y:"2020–2021",rv:"Trợ lý giám đốc khu vực Việt Nam",re:"Assistant to the Country Director",o:"UN-Habitat Việt Nam|UN-Habitat Vietnam",dv:"Hỗ trợ các dự án phát triển đô thị bền vững, kết nối đối tác công tư và các cơ quan Liên Hợp Quốc như UNESCO, UNIDO.",de:"Supported sustainable urban development projects and partnerships with public, private and UN bodies such as UNESCO and UNIDO."},
+ {y:"2015–2019",rv:"Quản lý dịch vụ",re:"Service Manager",o:"HMSHost, sân bay Helsinki-Vantaa, Phần Lan|HMSHost, Helsinki-Vantaa Airport, Finland",dv:"Quản lý nhân sự, đào tạo quy trình, kế hoạch bán hàng và dịch vụ khách hàng.",de:"Managed staff, trained teams on processes, ran sales planning and customer service."},
+ {y:"2011–2014",rv:"Cử nhân Kinh doanh quốc tế",re:"BBA International Business",o:"Đại học Savonia, Phần Lan|Savonia University, Finland",dv:"Kinh tế, tài chính, quản trị và văn hóa doanh nghiệp.",de:"Economics, finance, management and organisational culture."},
+ {y:"2008–2009",rv:"Lập trình viên .NET",re:".NET Developer",o:"VC Corp",dv:"Xây dựng và nâng cấp các website như dantri.com, sannhac.com, DautuOTC.com.",de:"Built and upgraded websites including dantri.com, sannhac.com and DautuOTC.com."}
+];
+const T=x=>x.split('|')[lang==='vi'?0:1]||x;
+const renderTl=()=>{document.getElementById('tl').innerHTML=TL.map(t=>`<li${t.now?' class="now"':''}><span class="y">${T(t.y)}</span><div><h3>${L(t,'r')}</h3><div class="o">${T(t.o)}</div></div><p>${L(t,'d')}</p></li>`).join('')};
+const SV=[
+ {tv:"Tư vấn chuyển đổi số và marketing",te:"Digital transformation and marketing advisory",
+  lv:["Đánh giá hiện trạng số của tổ chức","Lộ trình ứng dụng AI theo ưu tiên","Kế hoạch marketing số có chỉ số đo"],
+  le:["Digital maturity assessment","Prioritised AI adoption roadmap","Digital marketing plan with clear metrics"],
+  fv:"Trường học, trung tâm giáo dục, doanh nghiệp đang bắt đầu chuyển đổi số",fe:"Schools, education centres and companies starting their transformation"},
+ {tv:"Chương trình và năng lực số",te:"Curriculum and digital competency",
+  lv:["Xây dựng khung năng lực số","Thiết kế chương trình Tin học và AI","Đánh giá, nghiệm thu học liệu"],
+  le:["Digital competency framework design","IT and AI curriculum design","Evaluation and sign-off of materials"],
+  fv:"Trường K12, nhà xuất bản, tổ chức giáo dục",fe:"K12 schools, publishers, education organisations"},
+ {tv:"Chiến lược cho doanh nghiệp vừa và nhỏ",te:"Strategy for small and mid-sized businesses",
+  lv:["Làm rõ mô hình kinh doanh và khách hàng","Mục tiêu và kế hoạch hành động theo quý","Đồng hành rà soát định kỳ"],
+  le:["Clarify business model and customers","Quarterly goals and action plans","Regular review sessions"],
+  fv:"Chủ doanh nghiệp, đội ngũ quản lý SME",fe:"SME owners and leadership teams"},
+ {tv:"Coaching và hướng nghiệp",te:"Coaching and career guidance",
+  lv:["Coaching 1:1 cho người đi làm","Hướng nghiệp cho học sinh, sinh viên","Kỹ năng làm việc cùng AI"],
+  le:["1:1 coaching for professionals","Career guidance for students","Skills for working with AI"],
+  fv:"Học sinh, sinh viên, người muốn chuyển hướng nghề nghiệp",fe:"Students and people changing careers"}
+];
+const root=document.documentElement,svg=document.getElementById('wheel');
+let lang='vi',act=-1;
+try{lang=localStorage.getItem('mn-lang')||'vi'}catch(e){}
+const L=(o,k)=>o[k+(lang==='vi'?'v':'e')];
+const renderEx=()=>{document.getElementById('exGrid').innerHTML=EX.map((e,i)=>`<article class="ex${i===act?' on':''}" id="ex${i}"><span class="k">${i+1}</span><h3>${lang==='vi'?e.vi:e.en}</h3><p>${L(e,'d')}</p></article>`).join('')};
+const renderPr=()=>{document.getElementById('pList').innerHTML=PR.map(p=>`<article class="pr"><div><h3>${L(p,'t')}</h3><div class="yr">${L(p,'y')}</div></div><p>${L(p,'d')}</p><div class="tags">${p.t.map(t=>`<span>${t.split('|')[lang==='vi'?0:1]||t}</span>`).join('')}</div></article>`).join('')};
+const renderSv=()=>{document.getElementById('svc').innerHTML=SV.map(s=>`<article class="sv"><h3>${L(s,'t')}</h3><ul>${L(s,'l').map(x=>`<li>${x}</li>`).join('')}</ul><div class="for"><b>${lang==='vi'?'Phù hợp với: ':'Best for: '}</b>${L(s,'f')}</div></article>`).join('')};
+const arc=(cx,cy,r1,r2,a0,a1)=>{const p=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const[a,b]=p(r2,a0),[c,d]=p(r2,a1),[e,f]=p(r1,a1),[g,h]=p(r1,a0);return`M${a},${b}A${r2},${r2} 0 0 1 ${c},${d}L${e},${f}A${r1},${r1} 0 0 0 ${g},${h}Z`};
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const cs=getComputedStyle(root),ink=cs.getPropertyValue('--ink').trim()||'#0b0d0c';
+  const dark=matchMedia('(prefers-color-scheme: dark)').matches&&root.dataset.theme!=='light'||root.dataset.theme==='dark';
+  const bg=dark?'#123323':'#b8f5d0',fg=dark?'#b8f5d0':'#0b0d0c',on=dark?'#0b0d0c':'#ffffff';
+  const cx=W/2,cy=H/2,R=Math.min(W,H)/2-Math.max(18,Math.min(W,H)*.06);
+  const r0=R*.36,r1=R*.42,r2=R*.86,n=EX.length,st=2*Math.PI/n,gap=.012;
+  const fs=Math.max(13,Math.min(17,R*.075));
+  let s=`<g id="orbit">${Array.from({length:60},(_,i)=>{const a=i/60*2*Math.PI;return`<circle cx="${cx+(R+6)*Math.cos(a)}" cy="${cy+(R+6)*Math.sin(a)}" r="${i%10===0?3.2:1.6}" fill="${fg}" opacity="${i%10===0?.9:.45}"/>`}).join('')}</g>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${r2+2}" fill="none" stroke="${fg}" stroke-opacity=".25"/>`;
+  EX.forEach((e,i)=>{
+    const a0=-Math.PI/2+i*st-st/2+gap,a1=a0+st-2*gap,am=(a0+a1)/2,on1=i===act;
+    const rm=(r1+r2)/2,tx=cx+rm*Math.cos(am),ty=cy+rm*Math.sin(am);
+    const words=(lang==='vi'?e.sv:e.se).split(' ');const lines=words.length>1&&R<210?[words.slice(0,Math.ceil(words.length/2)).join(' '),words.slice(Math.ceil(words.length/2)).join(' ')]:[words.join(' ')];
+    s+=`<g class="seg" data-i="${i}" tabindex="0" role="button" aria-label="${lang==='vi'?e.vi:e.en}"><path d="${arc(cx,cy,r1,r2,a0,a1)}" fill="${on1?fg:(dark?'#0b0d0c':'#ffffff')}" stroke="${fg}" stroke-width="1.5"/>`;
+    s+=`<text x="${tx}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="${on1?bg:fg}">${lines.map((l,j)=>`<tspan x="${tx}" y="${ty+(j-(lines.length-1)/2)*fs*1.15-fs*.1}" dy=".35em">${l}</tspan>`).join('')}</text>`;
+    s+=`<text x="${cx+(r1+fs*.9)*Math.cos(am)}" y="${cy+(r1+fs*.9)*Math.sin(am)}" dy=".35em" text-anchor="middle" font-size="12.5" font-family="Space Grotesk" font-weight="700" fill="${on1?bg:fg}" opacity=".7">${i+1}</text></g>`;
+  });
+  s+=`<circle cx="${cx}" cy="${cy}" r="${r0}" fill="${fg}"/>`;
+  const c1=lang==='vi'?'Giáo dục':'Education',c2=lang==='vi'?'Công nghệ':'Technology',cf=Math.max(13,Math.min(20,r0*.24));
+  s+=`<text text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="${cf}" fill="${bg}"><tspan x="${cx}" y="${cy-cf*.75}">${c1}</tspan><tspan x="${cx}" y="${cy+cf*.3}">×</tspan><tspan x="${cx}" y="${cy+cf*1.35}">${c2}</tspan></text>`;
+  svg.setAttribute('aria-label',lang==='vi'?'Vòng tròn sáu mảng chuyên môn':'Wheel of six areas of expertise');
+  svg.innerHTML=s;
+};
+const pick=i=>{act=act===i?-1:i;renderEx();draw();if(act>-1){const el=document.getElementById('ex'+act);if(el&&innerWidth<761)el.scrollIntoView({block:'center'})}};
+svg.addEventListener('click',ev=>{const g=ev.target.closest('.seg');if(g)pick(+g.dataset.i)});
+svg.addEventListener('keydown',ev=>{const g=ev.target.closest('.seg');if(g&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();pick(+g.dataset.i)}});
+const setLang=l=>{lang=l;root.dataset.lang=l;root.lang=l;document.getElementById('bVi').setAttribute('aria-pressed',l==='vi');document.getElementById('bEn').setAttribute('aria-pressed',l==='en');try{localStorage.setItem('mn-lang',l)}catch(e){}renderEx();renderPr();renderSv();renderTl();draw()};
+document.getElementById('bVi').addEventListener('click',()=>setLang('vi'));
+document.getElementById('bEn').addEventListener('click',()=>setLang('en'));
+const ro=new ResizeObserver(draw);ro.observe(svg);
+const mo=new MutationObserver(draw);mo.observe(root,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+setLang(lang);
+}
+</script>
+</body>
+</html>
